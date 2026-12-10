@@ -1,0 +1,60 @@
+{
+  "name": "@leclicky/core",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./contracts": {
+      "types": "./dist/shared/contracts.d.ts",
+      "import": "./dist/shared/contracts.js"
+    },
+    "./seeded-random": {
+      "types": "./dist/shared/seeded-random.d.ts",
+      "import": "./dist/shared/seeded-random.js"
+    },
+    "./overlay/geometry": {
+      "types": "./dist/overlay/geometry.d.ts",
+      "import": "./dist/overlay/geometry.js"
+    },
+    "./overlay/policy": {
+      "types": "./dist/overlay/policy.d.ts",
+      "import": "./dist/overlay/policy.js"
+    },
+    "./overlay/tween": {
+      "types": "./dist/overlay/tween.d.ts",
+      "import": "./dist/overlay/tween.js"
+    },
+    "./openai-events": {
+      "types": "./dist/providers/openai/events.d.ts",
+      "import": "./dist/providers/openai/events.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
+    },
+    "./visual": {
+      "types": "./dist/visual.d.ts",
+      "import": "./dist/visual.js"
+    },
+    "./multimodal": {
+      "types": "./dist/multimodal.d.ts",
+      "import": "./dist/multimodal.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "26.6.11"
+  }
+}

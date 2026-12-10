@@ -1,0 +1,41 @@
+{
+  "name": "barge-in",
+  "description": "Barge-in scenario: assistant speaks 3000 ms with 2000 ms grounding delay; user interrupts at 600 ms.",
+  "vlmDelayMs": 2000,
+  "grounding": {
+    "gradient": {
+      "sidecar": "tests/fixtures/images/diagram.json",
+      "key": "gradient",
+      "fallbackBox": { "x1": 350, "y1": 300, "x2": 650, "y2": 520 }
+    }
+  },
+  "steps": [
+    {
+      "type": "user_says",
+      "text": "explique-moi en détail où est le gradient"
+    },
+    {
+      "type": "tool_call",
+      "name": "circle",
+      "args": {
+        "target": "gradient"
+      }
+    },
+    {
+      "type": "assistant_says",
+      "text": "Je vais te montrer le gradient sur le schéma et détailler chaque étape de la descente de gradient pas à pas.",
+      "durationMs": 3000
+    },
+    {
+      "type": "barge_in",
+      "afterMs": 600,
+      "durationMs": 1500,
+      "text": "attends, passe directement à la conclusion"
+    },
+    {
+      "type": "assistant_says",
+      "text": "D'accord, on passe directement à la conclusion.",
+      "durationMs": 250
+    }
+  ]
+}

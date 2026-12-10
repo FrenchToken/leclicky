@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:" />
+<title>Type instead</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden;
+    font: 500 14px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; -webkit-font-smoothing: antialiased; }
+  form { box-sizing: border-box; position: absolute; inset: 4px; display: flex; align-items: center; gap: 8px;
+    background: rgba(20,22,26,0.94); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 0 8px 0 14px; }
+  input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: #fff; font: inherit; height: 100%; }
+  input::placeholder { color: rgba(255,255,255,0.42); }
+  button { font: 600 12px -apple-system, sans-serif; color: #fff; background: #E8590C; border: 0; border-radius: 8px; height: 30px; padding: 0 12px; }
+  .hint { color: rgba(255,255,255,0.38); font-size: 11px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<form id="type-form"><input id="type-input" autofocus placeholder="Type to LeClicky…" autocomplete="off" spellcheck="false" /><span class="hint">esc</span><button type="submit">Send</button></form>
+<script src="./type-instead.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 590" width="1160" height="590" role="img" aria-label="LeClicky — Just Talk. It Sees, Draws Live, and Acts (MIT): 3 Surfaces connected via Tier Router to the 3-Tier Brain with Direct Live Voice and Zero-Filler Draw-While-Speaking (VoiceDrawChoreographer)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#71717A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#E8590C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      .bg { fill: #FAFAF9; }
+      .card { fill: #FFFFFF; stroke: #E4E4E7; stroke-width: 1.25; }
+      .card-accent { fill: #FFFBF7; stroke: #FDBA74; stroke-width: 1.4; }
+      .card-soft { fill: #F4F4F5; stroke: #E4E4E7; stroke-width: 1; }
+      .pill { fill: #FAFAF9; stroke: #E4E4E7; stroke-width: 1; }
+      .pill-accent { fill: #FFF7ED; stroke: #FDBA74; stroke-width: 1; }
+      .pill-dark { fill: #18181B; }
+      .t-sans { font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", sans-serif; }
+      .t-mono { font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace; }
+      .h1 { font-size: 17.5px; font-weight: 700; fill: #18181B; letter-spacing: -0.02em; }
+      .kicker { font-size: 10.5px; font-weight: 700; fill: #71717A; letter-spacing: 0.08em; text-transform: uppercase; }
+      .kicker-accent { font-size: 10.5px; font-weight: 700; fill: #E8590C; letter-spacing: 0.08em; text-transform: uppercase; }
+      .title { font-size: 14.5px; font-weight: 700; fill: #18181B; }
+      .sub { font-size: 11.5px; fill: #52525B; }
+      .code { font-size: 10px; fill: #3F3F46; }
+      .code-b { font-size: 10px; fill: #18181B; font-weight: 600; }
+      .code-accent { font-size: 10px; fill: #C2410C; font-weight: 700; }
+      .code-light { font-size: 10.5px; fill: #FAFAFA; font-weight: 600; }
+      .edge { fill: none; stroke: #A1A1AA; stroke-width: 1.5; }
+      .edge-accent { fill: none; stroke: #E8590C; stroke-width: 1.8; }
+      .edge-dash { fill: none; stroke: #A1A1AA; stroke-width: 1.3; stroke-dasharray: 4 4; }
+    </style>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="0.5" y="0.5" width="1159" height="589" rx="14" class="bg" stroke="#E4E4E7" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="t-sans h1">LeClicky — Just Talk. It Sees, Draws Live, and Acts (MIT)</text>
+  <text x="1128" y="37" text-anchor="end" class="t-mono code" fill="#71717A">@leclicky/core · @leclicky/web · @leclicky/server · apps/desktop</text>
+  <line x1="32" y1="54" x2="1128" y2="54" stroke="#E4E4E7" stroke-width="1"/>
+
+  <!-- ==================== LEFT COLUMN: 3 SURFACES ==================== -->
+  <text x="32" y="80" class="t-mono kicker">01 · THREE SURFACES (SHARED OVERLAY ENGINE)</text>
+
+  <!-- Surface 1: Web App / iOS PWA (DOM) -->
+  <rect x="32" y="94" width="332" height="146" rx="10" class="card"/>
+  <text x="50" y="116" class="t-mono kicker-accent">SURFACE 01 · WEB DOM</text>
+  <rect x="210" y="102" width="138" height="20" rx="10" class="pill-accent"/>
+  <text x="279" y="115.5" text-anchor="middle" class="t-mono code-accent">Just Talk · WebRTC</text>
+  <text x="50" y="138" class="t-sans title">Web App / iOS PWA (DOM)</text>
+  <text x="50" y="157" class="t-sans sub">Zero-screenshot DOM index + Draw-While-Speaking</text>
+  <rect x="50" y="169" width="296" height="22" rx="5" class="card-soft"/>
+  <text x="59" y="183.5" class="t-mono code">VoiceDrawChoreographer · WakeWordListener</text>
+  <rect x="50" y="197" width="296" height="22" rx="5" class="card-soft"/>
+  <text x="59" y="211.5" class="t-mono code">data-guide-id · updatePageContext() · Lasso</text>
+  <text x="50" y="232" class="t-mono code" fill="#71717A">Drop-in TypeScript SDK · Next.js / Vite / PWA</text>
+
+  <!-- Surface 2: Live Camera AR (Outdoors) -->
+  <rect x="32" y="258" width="332" height="134" rx="10" class="card-accent"/>
+  <text x="50" y="280" class="t-mono kicker-accent">SURFACE 02 · REAL WORLD</text>
+  <rect x="242" y="266" width="104" height="20" rx="10" class="pill-accent"/>
+  <text x="294" y="279.5" text-anchor="middle" class="t-mono code-accent">30 fps LOCKED</text>
+  <text x="50" y="302" class="t-sans title">Live Camera AR (Outdoors)</text>
+  <text x="50" y="321" class="t-sans sub">Point phone at objects · circles stay locked moving</text>
+  <rect x="50" y="333" width="296" height="22" rx="5" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1"/>
+  <text x="59" y="347.5" class="t-mono code">VideoAR · MultiObjectTracker · SceneFence</text>
+  <text x="50" y="376" class="t-mono code" fill="#9A3412">On-device 16×16 ZNCC tracker · 33 ms / frame</text>
+
+  <!-- Surface 3: macOS Desktop (Pure Vision) -->
+  <rect x="32" y="410" width="332" height="132" rx="10" class="card"/>
+  <text x="50" y="432" class="t-mono kicker">SURFACE 03 · PURE VISION (NO DOM)</text>
+  <text x="50" y="453" class="t-sans title">macOS Desktop Overlay</text>
+  <text x="50" y="472" class="t-sans sub">Click-through transparent Electron window</text>
+  <rect x="50" y="484" width="296" height="22" rx="5" class="card-soft"/>
+  <text x="59" y="498.5" class="t-mono code">Screen JPEG crops · cross-window arrows</text>
+  <text x="50" y="527" class="t-mono code" fill="#71717A">Works over any macOS window with zero DOM</text>
+
+  <!-- ==================== CENTER ROUTER BUS ==================== -->
+  <!-- Connectors: Surfaces -> Router Bus -->
+  <path d="M 364 167 L 414 167" class="edge-accent" marker-end="url(#arr-accent)"/>
+  <path d="M 364 325 L 414 325" class="edge-accent" marker-end="url(#arr-accent)"/>
+  <path d="M 364 476 L 414 476" class="edge" marker-end="url(#arr)"/>
+
+  <!-- Vertical Router Pill -->
+  <rect x="418" y="94" width="54" height="448" rx="10" class="pill-dark"/>
+  <text x="445" y="318" text-anchor="middle" transform="rotate(-90 445 318)" class="t-mono code-light" letter-spacing="0.11em">TIER ROUTER · createTierRouter()</text>
+
+  <!-- Connectors: Router Bus -> 3 Tiers -->
+  <path d="M 472 167 L 522 167" class="edge-accent" marker-end="url(#arr-accent)"/>
+  <path d="M 472 325 L 522 325" class="edge-accent" marker-end="url(#arr-accent)"/>
+  <path d="M 472 476 L 522 476" class="edge" marker-end="url(#arr)"/>
+
+  <!-- ==================== RIGHT COLUMN: 3-TIER BRAIN ==================== -->
+  <text x="526" y="80" class="t-mono kicker">02 · THE 3-TIER BRAIN (FAST VOICE → SHARP VISION → DEEP AGENTS)</text>
+
+  <!-- TIER 1: Voice, Wake Word & Zero-Filler Draw-While-Speaking -->
+  <rect x="526" y="94" width="602" height="146" rx="10" class="card-accent"/>
+  <text x="546" y="116" class="t-mono kicker-accent">TIER 1 · VOICE &amp; DRAW-WHILE-SPEAKING</text>
+  <rect x="876" y="102" width="84" height="20" rx="10" class="pill-accent"/>
+  <text x="918" y="115.5" text-anchor="middle" class="t-mono code-accent">&lt; 300 ms</text>
+  <rect x="970" y="102" width="140" height="20" rx="10" class="pill"/>
+  <text x="1040" y="115.5" text-anchor="middle" class="t-mono code">OPENAI_API_KEY</text>
+
+  <text x="546" y="139" class="t-sans title">OpenAI GPT Realtime + Zero-Filler Draw-While-Speaking</text>
+  <text x="546" y="158" class="t-sans sub">Just talk directly (no wake word needed) · silentToolFirst kills filler · pen draws with audio</text>
+
+  <!-- Two clean synchronized feature boxes inside Tier 1 -->
+  <rect x="546" y="170" width="232" height="28" rx="6" fill="#FFFFFF" stroke="#FDBA74"/>
+  <text x="662" y="188" text-anchor="middle" class="t-mono code-accent">Direct Live Voice (Opt-in Wake)</text>
+  <rect x="788" y="170" width="322" height="28" rx="6" fill="#FFFFFF" stroke="#FDBA74"/>
+  <text x="949" y="188" text-anchor="middle" class="t-mono code-accent">Zero-Filler · VoiceDrawChoreographer</text>
+
+  <rect x="546" y="205" width="174" height="24" rx="5" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="633" y="220.5" text-anchor="middle" class="t-mono code">silentToolFirst: true</text>
+  <rect x="730" y="205" width="182" height="24" rx="5" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="821" y="220.5" text-anchor="middle" class="t-mono code">explain_and_draw()</text>
+  <rect x="922" y="205" width="188" height="24" rx="5" fill="#FFFFFF" stroke="#E4E4E7"/>
+  <text x="1016" y="220.5" text-anchor="middle" class="t-mono code">Never blocked by T2 / T3</text>
+
+  <!-- TIER 2: Vision Grounding -->
+  <rect x="526" y="258" width="602" height="134" rx="10" class="card"/>
+  <text x="546" y="281" class="t-mono kicker-accent">TIER 2 · VISION GROUNDING</text>
+  <rect x="748" y="267" width="90" height="20" rx="10" class="pill-accent"/>
+  <text x="793" y="280.5" text-anchor="middle" class="t-mono code-accent">~1 – 2 s</text>
+  <rect x="904" y="267" width="206" height="20" rx="10" class="pill"/>
+  <text x="1007" y="280.5" text-anchor="middle" class="t-mono code">Same OPENAI_API_KEY or Local</text>
+
+  <text x="546" y="304" class="t-sans title">VLM Grounding (gpt-6.2-sol · desktop gpt-4o · Anthropic · Qwen3-VL)</text>
+  <text x="546" y="323" class="t-sans sub">High-detail bounding boxes (roi) for Camera AR, UserDraw lasso &amp; no-DOM desktop</text>
+
+  <!-- Handoff strip inside Tier 2 -->
+  <rect x="546" y="337" width="248" height="36" rx="6" class="card-soft"/>
+  <text x="558" y="352" class="t-mono code-b">1. Locate target frame</text>
+  <text x="558" y="365" class="t-mono code" fill="#71717A">returns normalized roi {x, y, w, h}</text>
+
+  <path d="M 796 355 L 832 355" class="edge-accent" marker-end="url(#arr-accent)"/>
+
+  <rect x="836" y="337" width="274" height="36" rx="6" class="pill-accent"/>
+  <text x="848" y="352" class="t-mono code-accent">2. Hand off → 30 fps MultiObjectTracker</text>
+  <text x="848" y="365" class="t-mono code" fill="#9A3412">on-device lock across handheld motion</text>
+
+  <!-- TIER 3: Deep & Coding Agents -->
+  <rect x="526" y="410" width="602" height="132" rx="10" class="card"/>
+  <text x="546" y="433" class="t-mono kicker">TIER 3 · DEEP &amp; CODING AGENTS (ASYNC)</text>
+  <rect x="854" y="419" width="114" height="20" rx="10" class="pill"/>
+  <text x="911" y="432.5" text-anchor="middle" class="t-mono code-b">5 s – 3 min</text>
+  <rect x="976" y="419" width="134" height="20" rx="10" class="pill"/>
+  <text x="1043" y="432.5" text-anchor="middle" class="t-mono code">CLI Login / Local</text>
+
+  <text x="546" y="456" class="t-sans title">Bring Your Own Coding Agent — Never Blocks Voice or Camera</text>
+  <text x="546" y="475" class="t-sans sub">Streams progress over SSE · drops stale jobs automatically if context or route changes</text>
+
+  <!-- 5 Provider Chips -->
+  <rect x="546" y="490" width="106" height="28" rx="6" class="pill-dark"/>
+  <text x="599" y="508" text-anchor="middle" class="t-mono code-light">Claude Code</text>
+
+  <rect x="660" y="490" width="84" height="28" rx="6" class="pill-dark"/>
+  <text x="702" y="508" text-anchor="middle" class="t-mono code-light">Codex</text>
+
+  <rect x="752" y="490" width="106" height="28" rx="6" class="pill-dark"/>
+  <text x="805" y="508" text-anchor="middle" class="t-mono code-light">Antigravity</text>
+
+  <rect x="866" y="490" width="128" height="28" rx="6" class="pill"/>
+  <text x="930" y="508" text-anchor="middle" class="t-mono code-b">OpenAI Responses</text>
+
+  <rect x="1002" y="490" width="108" height="28" rx="6" class="pill"/>
+  <text x="1056" y="508" text-anchor="middle" class="t-mono code-b">Ollama / vLLM</text>
+
+  <!-- Subtle vertical handoff arrows between tiers -->
+  <path d="M 827 240 L 827 256" class="edge-dash" marker-end="url(#arr)"/>
+  <path d="M 827 392 L 827 408" class="edge-dash" marker-end="url(#arr)"/>
+
+  <!-- Footer -->
+  <line x1="32" y1="558" x2="1128" y2="558" stroke="#E4E4E7" stroke-width="1"/>
+  <text x="32" y="576" class="t-mono" font-size="10.5" fill="#71717A">One OPENAI_API_KEY powers Tier 1 + Tier 2 · Tier 3 reuses existing CLI logins (zero extra key) · data-guide-private redaction · Open Source MIT</text>
+</svg>

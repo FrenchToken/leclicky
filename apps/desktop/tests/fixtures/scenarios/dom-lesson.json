@@ -1,0 +1,40 @@
+{
+  "name": "dom-lesson",
+  "description": "DOM mode scenario on lesson.html: circle the Calculer button and highlight the softmax formula.",
+  "vlmDelayMs": 20,
+  "grounding": {
+    "bouton Calculer": { "x1": 100, "y1": 200, "x2": 260, "y2": 260 },
+    "formule softmax": { "x1": 100, "y1": 340, "x2": 720, "y2": 420 }
+  },
+  "steps": [
+    {
+      "type": "user_says",
+      "text": "entoure le bouton Calculer et explique la formule softmax"
+    },
+    {
+      "type": "tool_call",
+      "name": "circle",
+      "args": {
+        "target": "bouton Calculer",
+        "dom_text": "Calculer"
+      }
+    },
+    {
+      "type": "tool_call",
+      "name": "highlight",
+      "args": {
+        "target": "formule softmax",
+        "dom_text": "softmax(z)_i"
+      }
+    },
+    {
+      "type": "wait",
+      "ms": 120
+    },
+    {
+      "type": "assistant_says",
+      "text": "Voici le bouton Calculer. La formule softmax transforme chaque score z_i en une probabilité positive en divisant exp(z_i) par la somme des exponentielles.",
+      "durationMs": 800
+    }
+  ]
+}

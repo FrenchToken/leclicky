@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#F7F5F0" />
+    <title>Carnet Santé — Banc de test LeClicky (PC & iPhone)</title>
+    <style>
+      :root {
+        --bg: #F6F4EF;
+        --surface: #FFFFFF;
+        --surface-soft: #FAF8F4;
+        --border: #E6E1D7;
+        --ink: #1C1917;
+        --muted: #57534E;
+        --ember: #E8590C;
+        --ember-soft: #FFF1E6;
+        --teal: #0F766E;
+        --teal-soft: #CCFBF1;
+        --green: #15803D;
+        --green-soft: #DCFCE7;
+        --amber: #B45309;
+        --amber-soft: #FEF3C7;
+        --radius: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .app-shell {
+        min-height: 100dvh;
+        display: grid;
+        grid-template-columns: 248px 1fr;
+      }
+
+      /* Desktop Sidebar */
+      .sidebar {
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        padding: 24px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 4px 8px;
+      }
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #0F766E, #14B8A6);
+        color: #FFFFFF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 18px;
+        flex: 0 0 auto;
+      }
+      .brand-title {
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand-sub {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .patient-pill {
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+      }
+      .patient-name {
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .patient-meta {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .nav-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .nav-btn {
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 600;
+        padding: 12px 14px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        text-align: left;
+        transition: background 140ms ease, color 140ms ease;
+      }
+      .nav-btn:hover {
+        background: var(--surface-soft);
+        color: var(--ink);
+      }
+      .nav-btn[aria-selected="true"] {
+        background: var(--ember-soft);
+        border-color: #FED7AA;
+        color: #C2410C;
+      }
+      .nav-badge {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(232, 89, 12, 0.14);
+        color: #C2410C;
+      }
+
+      .main-col {
+        padding: 24px 28px 130px;
+        max-width: 960px;
+        width: 100%;
+      }
+
+      /* Mobile Header & Bottom Tab Bar */
+      .mobile-header {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 40;
+      }
+      .mobile-nav {
+        display: none;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+        padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+      }
+      .mobile-nav-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 8px 4px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mobile-nav-btn[aria-selected="true"] {
+        background: var(--ember-soft);
+        color: #C2410C;
+      }
+
+      @media (max-width: 767px) {
+        .app-shell {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          display: none;
+        }
+        .mobile-header {
+          display: flex;
+        }
+        .mobile-nav {
+          display: grid;
+        }
+        .main-col {
+          padding: 16px 14px 168px;
+        }
+      }
+
+      /* Viability Test Bar (marked data-openclicky-ui so AI ignores test harness chrome) */
+      .test-bar {
+        background: #1C1917;
+        color: #FAF8F4;
+        border-radius: 16px;
+        padding: 12px 14px;
+        margin-bottom: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .test-bar-title {
+        font-size: 13px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .test-chip {
+        font-size: 11px;
+        font-weight: 700;
+        background: rgba(232, 89, 12, 0.25);
+        color: #FDBA74;
+        padding: 3px 8px;
+        border-radius: 999px;
+      }
+      .test-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .test-btn {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+        color: #FFFFFF;
+        font-size: 12.5px;
+        font-weight: 600;
+        border-radius: 999px;
+        padding: 7px 12px;
+        cursor: pointer;
+        min-height: 34px;
+      }
+      .test-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+      .test-btn-primary {
+        background: var(--ember);
+        border-color: var(--ember);
+      }
+
+      .page-header {
+        margin-bottom: 18px;
+      }
+      .page-title {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 0 0 4px;
+      }
+      .page-subtitle {
+        font-size: 15px;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      @media (max-width: 640px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+        box-shadow: 0 2px 8px rgba(28, 25, 23, 0.03);
+      }
+      .card + .card {
+        margin-top: 14px;
+      }
+      .grid-2 .card + .card {
+        margin-top: 0;
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .card-label {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--muted);
+        margin: 0;
+      }
+      .pill {
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+      .pill-warn {
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+      .pill-ok {
+        background: var(--green-soft);
+        color: var(--green);
+      }
+      .pill-teal {
+        background: var(--teal-soft);
+        color: var(--teal);
+      }
+
+      .metric-value {
+        display: inline-block;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+        padding: 2px 6px;
+        border-radius: 10px;
+      }
+      .metric-unit {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-left: 4px;
+      }
+      .metric-ref {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 8px 0 0;
+        line-height: 1.45;
+      }
+
+      .doctor-note {
+        margin-top: 14px;
+        background: #FFF9F2;
+        border: 1px solid #FDE2C8;
+        border-radius: var(--radius);
+        padding: 18px;
+      }
+      .doctor-note h2 {
+        font-size: 17px;
+        margin: 0 0 6px;
+      }
+      .doctor-note p {
+        font-size: 15px;
+        line-height: 1.55;
+        color: #44403C;
+        margin: 0 0 12px;
+      }
+
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 14.5px;
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 11px 16px;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .btn-primary {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: #FFFFFF;
+      }
+
+      .med-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .med-row:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      .med-name {
+        font-size: 17px;
+        font-weight: 800;
+        margin: 0 0 4px;
+      }
+      .med-detail {
+        font-size: 14.5px;
+        color: var(--muted);
+        margin: 0;
+        line-height: 1.45;
+      }
+
+      .appt-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .note-item {
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px;
+        margin-bottom: 10px;
+      }
+      .note-meta {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ember);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .note-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 4px 0;
+      }
+      .note-body {
+        font-size: 14.5px;
+        color: #44403C;
+        margin: 0;
+        line-height: 1.45;
+      }
+
+      .tab-panel[hidden] {
+        display: none;
+      }
+
+      /* DOM Inspector modal (excluded from AI snapshot) */
+      .inspector-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(15, 23, 42, 0.45);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .inspector-modal.is-open {
+        display: flex;
+      }
+      .inspector-box {
+        background: #FFFFFF;
+        border-radius: 18px;
+        width: min(760px, 100%);
+        max-height: 82dvh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
+      }
+      .inspector-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+      }
+      .inspector-pre {
+        margin: 0;
+        padding: 16px;
+        overflow: auto;
+        font-size: 12px;
+        line-height: 1.5;
+        background: #FAF8F4;
+        color: #1C1917;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="mobile-header">
+      <div class="brand" style="padding: 0">
+        <div class="brand-mark" style="width: 32px; height: 32px; font-size: 15px">S</div>
+        <div>
+          <div class="brand-title" style="font-size: 15px">Carnet Santé</div>
+          <div class="brand-sub">Jeanne Exemple (démo) · 71 ans</div>
+        </div>
+      </div>
+      <span class="pill pill-teal" id="viewport-badge">iPhone</span>
+    </header>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigation principale">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <div class="brand-title">Carnet Santé</div>
+            <div class="brand-sub">Centre de contrôle patient</div>
+          </div>
+        </div>
+
+        <div class="patient-pill" data-guide-id="patient-card">
+          <div class="patient-name">Jeanne Exemple (démo)</div>
+          <div class="patient-meta">71 ans · Suivi Dr Moreau</div>
+        </div>
+
+        <nav class="nav-list" role="tablist">
+          <button class="nav-btn" role="tab" data-tab="bilans" data-guide-id="tab-bilans" aria-selected="true">
+            <span>Mes bilans</span>
+            <span class="nav-badge">1</span>
+          </button>
+          <button class="nav-btn" role="tab" data-tab="ordonnances" data-guide-id="tab-ordonnances" aria-selected="false">
+            <span>Ordonnances</span>
+          </button>
+          <button class="nav-btn" role="tab" data-tab="rendez-vous" data-guide-id="tab-rendez-vous" aria-selected="false">
+            <span>Rendez-vous</span>
+          </button>
+          <button class="nav-btn" role="tab" data-tab="notes" data-guide-id="tab-notes" aria-selected="false">
+            <span>Notes vocales</span>
+            <span class="nav-badge" id="notes-count-desktop">1</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main-col">
+        <!-- Viability Test Strip (marked data-openclicky-ui so the AI ignores test buttons) -->
+        <div class="test-bar" data-openclicky-ui="test-bar">
+          <div class="test-bar-title">
+            <span>Banc de test LeClicky</span>
+            <span class="test-chip" id="proto-chip">PC + iPhone</span>
+          </div>
+          <div class="test-actions">
+            <button type="button" class="test-btn test-btn-primary" id="btn-run-demo">
+              ▶ Simuler guidage + Page blanche
+            </button>
+            <button type="button" class="test-btn" id="btn-inspect-dom">
+              Voir HTML lu par l’IA
+            </button>
+            <button type="button" class="test-btn" id="btn-clear-all">
+              Réinitialiser
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: BILANS -->
+        <section class="tab-panel" id="panel-bilans" data-route="bilans">
+          <div class="page-header">
+            <h1 class="page-title" data-guide-id="bilans-title">Bilan sanguin du 14 novembre</h1>
+            <p class="page-subtitle">Laboratoire Cerballiance Paris 11e · Transmis au Dr Claire Moreau</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card" data-guide-card data-guide-id="ldl-card">
+              <div class="card-top">
+                <h2 class="card-label">Cholestérol LDL (« mauvais »)</h2>
+                <span class="pill pill-warn" data-guide-id="ldl-status">À surveiller</span>
+              </div>
+              <div>
+                <span class="metric-value" data-guide-id="ldl-value">1,68<span class="metric-unit">g/L</span></span>
+              </div>
+              <p class="metric-ref" data-guide-id="ldl-ref">
+                Objectif fixé par votre médecin : inférieur à 1,15 g/L. En légère hausse par rapport à mai (1,42 g/L).
+              </p>
+            </article>
+
+            <article class="card" data-guide-card data-guide-id="glycemie-card">
+              <div class="card-top">
+                <h2 class="card-label">Glycémie à jeun</h2>
+                <span class="pill pill-ok" data-guide-id="glycemie-status">Normal</span>
+              </div>
+              <div>
+                <span class="metric-value" data-guide-id="glycemie-value">0,94<span class="metric-unit">g/L</span></span>
+              </div>
+              <p class="metric-ref" data-guide-id="glycemie-ref">
+                Dans la zone idéale (0,70 à 1,10 g/L). Aucune action particulière requise.
+              </p>
+            </article>
+
+            <article class="card" data-guide-card data-guide-id="tension-card">
+              <div class="card-top">
+                <h2 class="card-label">Tension artérielle (moyenne 7 j)</h2>
+                <span class="pill pill-ok">Stable</span>
+              </div>
+              <div>
+                <span class="metric-value" data-guide-id="tension-value">126 / 78<span class="metric-unit">mmHg</span></span>
+              </div>
+              <p class="metric-ref">Mesurée au repos le matin. Objectif &lt; 135 / 85 mmHg respecté.</p>
+            </article>
+
+            <article class="card" data-guide-card data-guide-id="vitd-card">
+              <div class="card-top">
+                <h2 class="card-label">Vitamine D</h2>
+                <span class="pill pill-warn">Un peu basse</span>
+              </div>
+              <div>
+                <span class="metric-value" data-guide-id="vitd-value">24<span class="metric-unit">ng/mL</span></span>
+              </div>
+              <p class="metric-ref">Cible recommandée : 30 à 60 ng/mL, surtout en hiver.</p>
+            </article>
+          </div>
+
+          <section class="doctor-note" data-guide-id="doctor-note">
+            <h2>Note du Dr Claire Moreau</h2>
+            <p data-guide-id="doctor-note-text">
+              Bonjour Jeanne, votre glycémie et votre tension sont très bonnes. Votre LDL est un peu au-dessus de notre objectif : nous continuons l’Atorvastatine 10 mg le soir et nous referons un contrôle dans 3 mois.
+            </p>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" data-guide-id="btn-go-ordonnances" data-goto="ordonnances">
+                Voir mon ordonnance
+              </button>
+              <button type="button" class="btn" data-guide-id="btn-go-rdv" data-goto="rendez-vous">
+                Préparer le prochain rendez-vous
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <!-- TAB 2: ORDONNANCES -->
+        <section class="tab-panel" id="panel-ordonnances" data-route="ordonnances" hidden>
+          <div class="page-header">
+            <h1 class="page-title" data-guide-id="ordonnances-title">Ordonnance en cours</h1>
+            <p class="page-subtitle">Valable jusqu’au 14 février · Renouvelable 2 fois en pharmacie</p>
+          </div>
+
+          <div class="card">
+            <div class="med-row" data-guide-id="med-atorvastatine">
+              <div>
+                <h2 class="med-name">Atorvastatine 10 mg</h2>
+                <p class="med-detail" data-guide-id="med-atorvastatine-poso">
+                  1 comprimé chaque soir au dîner ou au coucher. Aide à faire baisser le cholestérol LDL.
+                </p>
+              </div>
+              <span class="pill pill-warn" data-guide-id="med-atorvastatine-time">Soir · 20h</span>
+            </div>
+
+            <div class="med-row" data-guide-id="med-amlodipine">
+              <div>
+                <h2 class="med-name">Amlodipine 5 mg</h2>
+                <p class="med-detail">
+                  1 comprimé chaque matin au petit-déjeuner avec un grand verre d’eau. Stabilise la tension.
+                </p>
+              </div>
+              <span class="pill pill-teal">Matin · 8h</span>
+            </div>
+
+            <div class="med-row" data-guide-id="med-vitd">
+              <div>
+                <h2 class="med-name">Vitamine D3 — 100 000 UI</h2>
+                <p class="med-detail">1 ampoule le 1er dimanche de chaque mois pendant l’hiver.</p>
+              </div>
+              <span class="pill pill-ok">1× / mois</span>
+            </div>
+          </div>
+
+          <div class="card" data-guide-id="pharmacy-card">
+            <div class="appt-card">
+              <div>
+                <h2 class="med-name">Pharmacie Voltaire</h2>
+                <p class="med-detail">Prochain renouvellement disponible dès le 2 décembre.</p>
+              </div>
+              <button type="button" class="btn btn-primary" data-guide-id="btn-renew-pharmacy">
+                Préparer le renouvellement
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: RENDEZ-VOUS -->
+        <section class="tab-panel" id="panel-rendez-vous" data-route="rendez-vous" hidden>
+          <div class="page-header">
+            <h1 class="page-title" data-guide-id="rdv-title">Mes rendez-vous</h1>
+            <p class="page-subtitle">Rappels et documents à apporter</p>
+          </div>
+
+          <div class="card" data-guide-id="rdv-moreau">
+            <div class="appt-card">
+              <div>
+                <span class="pill pill-teal">Dans 12 jours</span>
+                <h2 class="med-name" style="margin-top: 8px">Dr Claire Moreau — Médecin traitant</h2>
+                <p class="med-detail" data-guide-id="rdv-moreau-date">
+                  Jeudi 10 décembre à 10h30 · Cabinet République, Paris 11e
+                </p>
+              </div>
+              <button type="button" class="btn btn-primary" data-guide-id="btn-confirm-rdv">
+                Confirmer ma présence
+              </button>
+            </div>
+          </div>
+
+          <div class="card" data-guide-id="rdv-checklist">
+            <h2 class="med-name">À préparer avant la visite</h2>
+            <p class="med-detail">
+              • Votre carnet de tension sur 7 jours<br />
+              • Vos questions notées dans « Notes vocales »<br />
+              • Votre carte Vitale et votre dernière ordonnance
+            </p>
+          </div>
+        </section>
+
+        <!-- TAB 4: NOTES VOCALES -->
+        <section class="tab-panel" id="panel-notes" data-route="notes" hidden>
+          <div class="page-header">
+            <h1 class="page-title" data-guide-id="notes-title">Notes vocales pour mon médecin</h1>
+            <p class="page-subtitle">Dictez un symptôme ou une question au guide vocal : elle s’ajoute ici automatiquement.</p>
+          </div>
+
+          <div id="notes-list" data-guide-id="notes-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" role="tablist" aria-label="Navigation mobile">
+      <button class="mobile-nav-btn" role="tab" data-tab="bilans" aria-selected="true">
+        <span>📊</span>
+        <span>Bilans</span>
+      </button>
+      <button class="mobile-nav-btn" role="tab" data-tab="ordonnances" aria-selected="false">
+        <span>💊</span>
+        <span>Ordonnances</span>
+      </button>
+      <button class="mobile-nav-btn" role="tab" data-tab="rendez-vous" aria-selected="false">
+        <span>📅</span>
+        <span>RDV</span>
+      </button>
+      <button class="mobile-nav-btn" role="tab" data-tab="notes" aria-selected="false">
+        <span>🎙</span>
+        <span>Notes</span>
+      </button>
+    </nav>
+
+    <!-- DOM Inspector Modal -->
+    <div class="inspector-modal" id="inspector-modal" data-openclicky-ui="inspector">
+      <div class="inspector-box">
+        <div class="inspector-head">
+          <strong>HTML &amp; éléments DOM lus par l’IA (sans capture d’écran)</strong>
+          <button type="button" class="oc-wb-btn" id="btn-close-inspector">Fermer</button>
+        </div>
+        <pre class="inspector-pre" id="inspector-pre"></pre>
+      </div>
+    </div>
+
+    <script type="module" src="/bundle.js"></script>
+  </body>
+</html>

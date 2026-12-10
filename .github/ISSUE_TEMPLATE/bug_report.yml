@@ -1,0 +1,55 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in LeClicky
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please do **not** include API keys, private tokens, or personal data.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Affected Area
+      options:
+        - "@leclicky/web (Browser / PWA SDK)"
+        - "@leclicky/server (Server Runtime / Providers)"
+        - "@leclicky/core (Contracts / Overlay Geometry)"
+        - "@leclicky/desktop (Electron Desktop Overlay)"
+        - "Installer / Guided Setup (install.sh / setup.mjs)"
+        - "Documentation / Examples"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `./install.sh --check` or mount `mountWebGuide(...)`
+        2. Trigger ...
+        3. Observe error
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - OS: macOS 15 / Ubuntu 24.04 / Windows
+        - Node.js: v24.x (run `node -v`)
+        - Browser / Electron: Chrome / Safari iOS / Electron
+        - Voice / Agent Provider: OpenAI Realtime + Claude Code / Codex / Antigravity / Ollama
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs (redacted)
+      render: shell

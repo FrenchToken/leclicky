@@ -1,0 +1,71 @@
+{
+  "name": "@leclicky/server",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Shared server-side model runtime (OpenAI Realtime/TTS/STT/Responses, Antigravity Gemini, Local Open-Source Ollama/vLLM, Claude Code, Codex) and drop-in Web API route handlers for LeClicky apps.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
+    },
+    "./config": {
+      "types": "./dist/config.d.ts",
+      "import": "./dist/config.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js"
+    },
+    "./handlers": {
+      "types": "./dist/handlers.d.ts",
+      "import": "./dist/handlers.js"
+    },
+    "./providers/openai": {
+      "types": "./dist/providers/openai.d.ts",
+      "import": "./dist/providers/openai.js"
+    },
+    "./providers/antigravity": {
+      "types": "./dist/providers/antigravity.d.ts",
+      "import": "./dist/providers/antigravity.js"
+    },
+    "./providers/local": {
+      "types": "./dist/providers/local.d.ts",
+      "import": "./dist/providers/local.js"
+    },
+    "./providers/claude-code": {
+      "types": "./dist/providers/claude-code.d.ts",
+      "import": "./dist/providers/claude-code.js"
+    },
+    "./providers/codex": {
+      "types": "./dist/providers/codex.d.ts",
+      "import": "./dist/providers/codex.js"
+    },
+    "./tier-router": {
+      "types": "./dist/tier-router.d.ts",
+      "import": "./dist/tier-router.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
+  "dependencies": {
+    "@leclicky/core": "file:../core"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "5.1.2",
+    "@types/node": "26.6.11"
+  }
+}

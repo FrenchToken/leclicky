@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:" />
+<title>LeClicky overlay</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; pointer-events: none; }
+  svg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .label-text {
+    font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: 15px; font-weight: 600; letter-spacing: 0.1px;
+    -webkit-font-smoothing: antialiased;
+  }
+</style>
+</head>
+<body>
+<svg id="overlay-root" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="./overlay.js"></script>
+</body>
+</html>

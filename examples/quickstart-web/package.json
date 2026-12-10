@@ -1,0 +1,10 @@
+{
+  "name": "leclicky-quickstart-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal self-contained web app wiring @leclicky/server + @leclicky/web (Realtime voice, DOM overlay, data-guide-private redaction, updatePageContext memory, and background agents).",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

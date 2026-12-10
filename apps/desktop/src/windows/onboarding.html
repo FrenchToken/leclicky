@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:" />
+<title>Welcome to LeClicky</title>
+<style>
+  :root { --ink: #14161A; --ink2: #5B6068; --ember: #E8590C; --tide: #1971C2; --paper: #F7F5F2; --line: #E4E0DA; }
+  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink);
+    font: 400 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+  body { -webkit-app-region: drag; }
+  main { box-sizing: border-box; height: 100%; padding: 44px 48px 28px; display: flex; flex-direction: column; }
+  h1 { font: 700 24px/1.2 ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; margin: 0 0 8px; letter-spacing: -0.2px; }
+  p { margin: 0 0 10px; color: var(--ink2); max-width: 460px; }
+  .step { display: none; flex: 1; flex-direction: column; }
+  .step.on { display: flex; }
+  .demo { margin: 22px 0 0; padding: 26px; border: 1px solid var(--line); border-radius: 14px; background: #fff; display: flex; align-items: center; gap: 18px; }
+  .demo .fake { flex: 1; }
+  .demo .fake div { height: 9px; border-radius: 5px; background: #ECE9E4; margin: 8px 0; }
+  .demo .fake div:nth-child(2) { width: 80%; } .demo .fake div:nth-child(3) { width: 60%; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #ECE9E4; color: var(--ink2); margin: 4px 0 14px; align-self: flex-start; }
+  .badge.granted { background: #E3F2E7; color: #1E7B3A; }
+  .badge.denied { background: #FBE7DC; color: #A7410B; }
+  .fallback { font-size: 12.5px; color: var(--ink2); border-left: 3px solid var(--line); padding-left: 10px; margin-top: 6px; }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-top: 14px; font-size: 13px; }
+  kbd { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: #fff; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; }
+  .bar { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 18px; -webkit-app-region: no-drag; }
+  .dots { display: flex; gap: 6px; margin-right: auto; }
+  .dots i { width: 6px; height: 6px; border-radius: 3px; background: var(--line); }
+  .dots i.on { background: var(--ember); }
+  button { -webkit-app-region: no-drag; font: 600 13px -apple-system, sans-serif; border-radius: 8px; padding: 7px 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: default; }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button.link { border: 0; background: none; color: var(--ink2); padding: 7px 4px; }
+  #demo-btn { background: var(--tide); color: #fff; border-color: var(--tide); font-size: 14px; padding: 9px 18px; }
+  .actions { display: flex; gap: 8px; -webkit-app-region: no-drag; }
+</style>
+</head>
+<body>
+<main id="onboarding">
+  <section class="step on" data-step="0">
+    <h1>A tutor that draws on your screen</h1>
+    <p>LeClicky looks at what you see, talks with you, and circles or highlights things while it explains. Watch it once:</p>
+    <div class="demo">
+      <div class="fake"><div></div><div></div><div></div></div>
+      <button id="demo-btn">Calculer</button>
+    </div>
+  </section>
+  <section class="step" data-step="1" data-permission="screen">
+    <h1>Screen Recording</h1>
+    <p>So the tutor can see any app, not only the browser.</p>
+    <span class="badge" data-badge></span>
+    <div class="actions"><button data-open>Open System Settings</button><button data-refresh class="link">Check again</button></div>
+    <p class="fallback">If you refuse: the tutor works in the guided Chrome only (DOM mode).</p>
+  </section>
+  <section class="step" data-step="2" data-permission="accessibility">
+    <h1>Accessibility</h1>
+    <p>So marks land exactly on buttons and windows.</p>
+    <span class="badge" data-badge></span>
+    <div class="actions"><button data-request>Ask macOS</button><button data-open>Open System Settings</button><button data-refresh class="link">Check again</button></div>
+    <p class="fallback">If you refuse: marks still work, placed from the window size ("origin unverified").</p>
+  </section>
+  <section class="step" data-step="3" data-permission="microphone">
+    <h1>Microphone</h1>
+    <p>So you can talk to the tutor. Audio goes only where the HUD says (☁ cloud, ⌂ local, ◇ mock).</p>
+    <span class="badge" data-badge></span>
+    <div class="actions"><button data-request>Allow microphone</button><button data-open>Open System Settings</button></div>
+    <p class="fallback">If you refuse: use "Type instead" (⌨ in the HUD).</p>
+  </section>
+  <section class="step" data-step="4">
+    <h1>You are ready</h1>
+    <p>The HUD sits at the bottom right. Every shortcut is ⌃⌥ + one key:</p>
+    <div class="keys">
+      <kbd>⌃⌥Space</kbd><span>Talk — press again to send</span>
+      <kbd>⌃⌥Esc</kbd><span>Stop everything</span>
+      <kbd>⌃⌥X</kbd><span>Clear marks</span>
+      <kbd>⌃⌥O</kbd><span>Hide / show</span>
+      <kbd>⌃⌥E</kbd><span>Export the session</span>
+      <kbd>⌃⌥M</kbd><span>Next provider profile</span>
+    </div>
+  </section>
+  <div class="bar">
+    <div class="dots"><i></i><i></i><i></i><i></i><i></i></div>
+    <button id="skip" class="link">Skip</button>
+    <button id="back">Back</button>
+    <button id="next" class="primary">Next</button>
+  </div>
+</main>
+<script src="./onboarding.js"></script>
+</body>
+</html>

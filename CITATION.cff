@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use LeClicky in your work, please cite this software."
+title: "LeClicky"
+type: software
+authors:
+  - name: FrenchToken
+license: MIT

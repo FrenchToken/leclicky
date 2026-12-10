@@ -1,0 +1,26 @@
+{
+  "profile": "openai",
+  "voice": { "mode": "toggle" },
+  "profiles": {
+    "mock-e2e":   { "voice": "mock",            "grounder": "mock",          "planner": "default", "egress": "mock" },
+    "anthropic":  { "voice": "openai-realtime", "grounder": "anthropic-vlm", "planner": "default", "egress": "cloud" },
+    "openai":     { "voice": "openai-realtime", "grounder": "vlm",           "planner": "default", "egress": "cloud" },
+    "local-vllm": { "voice": "vllm-omni",       "grounder": "vllm",          "planner": "default", "egress": "local" },
+    "mixed":      { "voice": "openai-realtime", "grounder": "vllm",          "planner": "default", "egress": "cloud" },
+    "mock-vllm":  { "voice": "mock",            "grounder": "vllm",          "planner": "default", "egress": "local" }
+  },
+  "providers": {
+    "openai-realtime": { "model": "gpt-realtime", "voice": "marin" },
+    "anthropic-vlm": {
+      "api": "anthropic-messages",
+      "baseUrl": "https://api.anthropic.com/v1",
+      "model": "${OPENCLICKY_ANTHROPIC_MODEL:-claude-sonnet-5-5}",
+      "bboxConvention": "xyxy-abs-px"
+    },
+    "vlm":   { "api": "openai-chat", "baseUrl": "https://api.openai.com/v1", "model": "${OPENCLICKY_VLM_MODEL:-gpt-4o}", "bboxConvention": "xyxy-norm1000" },
+    "vllm":  { "baseUrl": "${OPENCLICKY_VLLM_BASE_URL:-http://127.0.0.1:8000/v1}", "model": "${OPENCLICKY_VLLM_MODEL:-Qwen/Qwen3-VL-8B-Instruct}", "bboxConvention": "xyxy-norm1000" },
+    "vllm-omni": { "baseUrl": "${OPENCLICKY_VLLM_BASE_URL:-http://127.0.0.1:8000/v1}", "model": "${OPENCLICKY_OMNI_MODEL:-Qwen/Qwen3-Omni-30B-A3B-Instruct}" }
+  },
+  "logger": { "enabled": false, "redact": true },
+  "masterBoard": { "syncEnabled": false, "baseUrl": "http://127.0.0.1:47831" }
+}

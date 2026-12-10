@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:" />
+<title>LeClicky HUD</title>
+<link rel="stylesheet" href="./hud.css" />
+</head>
+<body data-phase="idle">
+<div id="hud" class="rest">
+  <div class="row top">
+    <span id="orb" class="orb" aria-hidden="true">
+      <svg viewBox="0 0 20 20" width="18" height="18">
+        <g class="o-idle"><circle cx="10" cy="10" r="6" /></g>
+        <g class="o-listening"><circle class="level" cx="10" cy="10" r="8.2" /><circle class="core" cx="10" cy="10" r="5" /></g>
+        <g class="o-thinking"><g class="spin"><circle cx="10" cy="4" r="1.9" /><circle cx="15.2" cy="13" r="1.9" /><circle cx="4.8" cy="13" r="1.9" /></g></g>
+        <g class="o-speaking"><rect class="b1" x="4" y="6" width="2.6" height="8" rx="1.3" /><rect class="b2" x="8.7" y="3.5" width="2.6" height="13" rx="1.3" /><rect class="b3" x="13.4" y="6" width="2.6" height="8" rx="1.3" /></g>
+        <g class="o-error"><path d="M10 3.2 L17.2 16 H2.8 Z" /></g>
+      </svg>
+      <span id="rec" class="rec" title="Trajectory logger on"></span>
+    </span>
+    <span id="status" class="status">Ready</span>
+    <span id="mode" class="mode">Screen</span>
+    <span class="spacer"></span>
+    <span id="context" class="context"></span>
+    <button id="btn-type" class="icon only-expanded" title="Type instead" aria-label="Type instead">⌨︎</button>
+    <span id="egress" class="egress" title="Where pixels and audio go">☁︎</span>
+    <span id="grip" class="grip" title="Drag">⠿</span>
+  </div>
+  <div class="row buttons only-expanded">
+    <button id="btn-talk" title="Talk (⌃⌥Space)"><span class="ic">🎙︎</span>Talk</button>
+    <button id="btn-clear" title="Clear marks (⌃⌥X)"><span class="ic">⌫</span>Clear</button>
+    <button id="btn-provider" title="Next provider profile (⌃⌥M)"><span class="ic">⇄</span>Provider</button>
+    <button id="btn-export" title="Export session (⌃⌥E)"><span class="ic">⇪</span>Export</button>
+  </div>
+  <div class="row foot only-expanded">
+    <span id="providers" class="providers"></span>
+    <span id="notes" class="notes"></span>
+    <span id="toast" class="toast" hidden><span id="toast-text"></span><button id="toast-reveal" class="link" hidden>Reveal</button></span>
+  </div>
+</div>
+<script src="./hud.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leçon 3 — Des scores aux probabilités</title>
+  <style>
+    :root {
+      --ink: #1f2430; --muted: #5b6272; --paper: #fbfaf7; --card: #ffffff;
+      --line: #e6e2d8; --accent: #2f6f5e; --accent-soft: #e3f0ec;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--ink); background: var(--paper);
+    }
+    header { padding: 28px 48px 12px; border-bottom: 1px solid var(--line); }
+    .kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+    h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+    main { max-width: 760px; padding: 24px 48px 64px; }
+    p { margin: 0 0 16px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: 20px 24px; margin: 22px 0; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+    }
+    .card h2 { font-size: 18px; margin: 0 0 10px; }
+    .formula {
+      display: inline-block; font: 20px/1.4 "STIX Two Math", "Cambria Math", Georgia, serif;
+      background: var(--accent-soft); border-radius: 8px; padding: 10px 16px; margin: 6px 0 4px;
+    }
+    .row { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+    button#calc {
+      font: 600 16px/1 inherit; font-family: inherit; color: #fff; background: var(--accent);
+      border: 0; border-radius: 8px; padding: 12px 22px; cursor: pointer;
+    }
+    button#calc:hover { filter: brightness(1.08); }
+    button#calc:active { transform: translateY(1px); }
+    .counter { color: var(--muted); }
+    #count { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+    table { border-collapse: collapse; margin-top: 12px; font-variant-numeric: tabular-nums; }
+    td, th { border-bottom: 1px solid var(--line); padding: 6px 14px; text-align: right; }
+    th { color: var(--muted); font-weight: 500; }
+    footer { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="kicker">Apprentissage automatique · Leçon 3</p>
+    <h1>Des scores aux probabilités</h1>
+  </header>
+  <main>
+    <p>Un classifieur sort un score par classe. Ces scores peuvent être négatifs et ne somment pas à 1 :
+       on ne peut pas encore les lire comme des probabilités.</p>
+    <p>On applique donc une normalisation exponentielle : chaque score est passé dans l'exponentielle,
+       puis divisé par la somme de toutes les exponentielles.</p>
+
+    <section class="card" aria-labelledby="formula-title">
+      <h2 id="formula-title">La formule</h2>
+      <div class="formula" id="softmax">softmax(z)_i = exp(z_i) / Σ_j exp(z_j)</div>
+      <p class="note">Le plus grand score reçoit la plus grande probabilité, et la somme vaut toujours 1.</p>
+    </section>
+
+    <section class="card" aria-labelledby="try-title">
+      <h2 id="try-title">Essayez</h2>
+      <p>Scores d'exemple : z = (2,0 ; 1,0 ; 0,1).</p>
+      <div class="row">
+        <button id="calc" type="button">Calculer</button>
+        <span class="counter">Calculs effectués : <span id="count">0</span></span>
+      </div>
+      <table id="result" aria-label="Probabilités" hidden>
+        <thead><tr><th>Classe</th><th>Score</th><th>Probabilité</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer>Leçon suivante : l'entropie croisée.</footer>
+  </main>
+  <script>
+    (function () {
+      var z = [2.0, 1.0, 0.1];
+      var count = 0;
+      var btn = document.getElementById('calc');
+      var out = document.getElementById('count');
+      var table = document.getElementById('result');
+      btn.addEventListener('click', function () {
+        count += 1;
+        out.textContent = String(count);
+        var ex = z.map(Math.exp);
+        var sum = ex.reduce(function (a, b) { return a + b; }, 0);
+        var body = table.querySelector('tbody');
+        body.innerHTML = '';
+        z.forEach(function (s, i) {
+          var tr = document.createElement('tr');
+          tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + s.toFixed(1) + '</td><td>' + (ex[i] / sum).toFixed(3) + '</td>';
+          body.appendChild(tr);
+        });
+        table.hidden = false;
+      });
+    })();
+  </script>
+</body>
+</html>

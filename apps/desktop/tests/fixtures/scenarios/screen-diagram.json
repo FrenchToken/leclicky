@@ -1,0 +1,33 @@
+{
+  "name": "screen-diagram",
+  "description": "Screen-only scenario on diagram.png: circle the gradient region loaded from the diagram.json sidecar.",
+  "vlmDelayMs": 40,
+  "grounding": {
+    "gradient": {
+      "sidecar": "tests/fixtures/images/diagram.json",
+      "key": "gradient"
+    }
+  },
+  "steps": [
+    {
+      "type": "user_says",
+      "text": "montre-moi où est le gradient"
+    },
+    {
+      "type": "tool_call",
+      "name": "circle",
+      "args": {
+        "target": "gradient"
+      }
+    },
+    {
+      "type": "wait",
+      "ms": 100
+    },
+    {
+      "type": "assistant_says",
+      "text": "Le gradient correspond à cette région encadrée sur le schéma : il indique la direction de plus forte pente.",
+      "durationMs": 700
+    }
+  ]
+}

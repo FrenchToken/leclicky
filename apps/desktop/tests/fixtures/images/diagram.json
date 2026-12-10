@@ -1,0 +1,19 @@
+{
+  "width": 1200,
+  "height": 800,
+  "description": "Loss curve L(w); the violet box labelled \"gradient\" contains the tangent arrow at w = 0.2.",
+  "targets": {
+    "gradient": {
+      "x1": 229,
+      "y1": 323,
+      "x2": 408,
+      "y2": 658
+    },
+    "minimum": {
+      "x1": 600,
+      "y1": 708,
+      "x2": 634,
+      "y2": 758
+    }
+  }
+}

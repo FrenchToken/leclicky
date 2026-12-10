@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LeClicky — Quickstart Web Integration</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "@leclicky/web": "/sdk/web/index.js",
+        "@leclicky/core": "/sdk/core/index.js",
+        "@leclicky/core/contracts": "/sdk/core/shared/contracts.js",
+        "@leclicky/core/seeded-random": "/sdk/core/shared/seeded-random.js",
+        "@leclicky/core/overlay/geometry": "/sdk/core/overlay/geometry.js",
+        "@leclicky/core/overlay/policy": "/sdk/core/overlay/policy.js",
+        "@leclicky/core/overlay/tween": "/sdk/core/overlay/tween.js",
+        "@leclicky/core/openai-events": "/sdk/core/providers/openai/events.js",
+        "@leclicky/core/types": "/sdk/core/types.js",
+        "@leclicky/core/visual": "/sdk/core/visual.js",
+        "@leclicky/core/multimodal": "/sdk/core/multimodal.js"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --line: #e5e5e5;
+      --text: #171717;
+      --muted: #666666;
+      --accent: #171717;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 120px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+    .sub { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
+    nav {
+      display: flex;
+      gap: 4px;
+      margin: 18px 0;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+    .tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tab[aria-selected="true"] {
+      background: var(--surface);
+      border-color: var(--line);
+      color: var(--text);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 24px;
+    }
+    button.action {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button.action.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    button.action:hover { opacity: 0.9; }
+    button.action.pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border-radius: 999px;
+      padding: 7px 13px;
+    }
+    button.action.pill[aria-pressed="true"] {
+      border-color: var(--text);
+      background: var(--text);
+      color: #ffffff;
+    }
+    .wake-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--muted);
+      flex: 0 0 auto;
+    }
+    button.action.pill[aria-pressed="true"] .wake-dot {
+      background: #ffffff;
+    }
+    .sync-banner {
+      margin: -12px 0 18px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .sync-banner[hidden] { display: none; }
+    .sync-banner strong { color: var(--text); font-weight: 600; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .metric {
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+    .metric-label { color: var(--muted); font-size: 12px; }
+    .metric-value { font-size: 24px; font-weight: 600; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+    th { color: var(--muted); font-weight: 500; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .panel[hidden] { display: none; }
+    .section { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .section h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px;
+      overflow: auto;
+      max-height: 220px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin: 8px 0 0;
+    }
+    .inline-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .inline-form input, .inline-form select {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font: inherit;
+    }
+    .inline-form input { flex: 1 1 240px; }
+    .ar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .ar-stage {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      aspect-ratio: 16 / 9;
+      background: #141414;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+    .ar-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .ar-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .ar-status {
+      margin-top: 8px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div>
+        <h1>Acme Release Console</h1>
+        <p class="sub">Minimal drop-in example of <code>@leclicky/web</code> + <code>@leclicky/server</code></p>
+      </div>
+      <div class="mono" id="provider-summary" data-guide-id="provider-summary">Checking providers…</div>
+    </header>
+
+    <nav role="tablist" aria-label="Console sections">
+      <button class="tab" role="tab" data-tab="overview" data-guide-id="tab-overview" aria-selected="true">Overview</button>
+      <button class="tab" role="tab" data-tab="deployments" data-guide-id="tab-deployments" aria-selected="false">Deployments</button>
+      <button class="tab" role="tab" data-tab="settings" data-guide-id="tab-settings" aria-selected="false">Settings</button>
+    </nav>
+
+    <div class="toolbar">
+      <button class="action primary" id="btn-demo-draw-speak" data-guide-id="btn-demo-draw-speak">Demo: Draw While Speaking</button>
+      <button class="action pill" id="btn-wake-word" data-guide-id="btn-wake-word" aria-pressed="false"><span class="wake-dot" aria-hidden="true"></span><span id="wake-word-label">Optional Wake Word</span></button>
+      <button class="action" id="btn-preview-overlay" data-guide-id="btn-preview-overlay">Preview Overlay (Offline)</button>
+      <button class="action" id="btn-toggle-camera-ar" data-guide-id="btn-camera-ar" aria-expanded="false">Preview Camera AR (30 fps)</button>
+      <button class="action" id="btn-clear-overlay">Clear Overlay</button>
+      <button class="action" id="btn-inspect-dom">Inspect Redacted DOM Snapshot</button>
+    </div>
+
+    <div class="sync-banner" id="sync-banner" hidden>
+      <span><strong>LeClicky</strong> · <span id="sync-caption">Ready</span></span>
+      <span class="mono" id="sync-meta">VoiceDrawChoreographer · Zero-Filler</span>
+    </div>
+
+    <section class="section" id="camera-ar-section" hidden>
+      <h2>Camera AR Preview (<code>VideoAR</code> + 30 fps <code>MultiObjectTracker</code>)</h2>
+      <p class="sub">
+        Test live hand-drawn AR circling on moving targets with zero API key: starts on an animated synthetic outdoor scene or switches to your real webcam (<code>getUserMedia</code>). Click anywhere on the viewfinder to lock onto a new spot.
+      </p>
+      <div class="ar-controls">
+        <button class="action primary" id="btn-ar-synthetic" type="button">Synthetic Outdoor Scene</button>
+        <button class="action" id="btn-ar-webcam" type="button">Use Real Webcam</button>
+        <button class="action" id="btn-ar-recircle" type="button">Re-circle Targets</button>
+        <button class="action" id="btn-ar-pause" type="button">Pause Motion</button>
+        <button class="action" id="btn-ar-stop" type="button">Close</button>
+      </div>
+      <div class="ar-stage" id="ar-stage" title="Click anywhere to circle and track a target">
+        <video id="ar-video" muted playsinline autoplay></video>
+        <canvas id="ar-overlay" aria-label="Camera AR tracking overlay"></canvas>
+      </div>
+      <div class="mono ar-status" id="ar-status">Camera AR idle — click "Preview Camera AR (30 fps)" to start.</div>
+    </section>
+
+    <section class="panel" id="panel-overview">
+      <div class="metrics">
+        <div class="metric" data-guide-id="metric-uptime">
+          <div class="metric-label">API Uptime (30d)</div>
+          <div class="metric-value">99.98%</div>
+        </div>
+        <div class="metric" data-guide-id="metric-latency">
+          <div class="metric-label">P95 Latency</div>
+          <div class="metric-value">142 ms</div>
+        </div>
+        <div class="metric" data-guide-id="metric-errors">
+          <div class="metric-label">Error Rate</div>
+          <div class="metric-value">0.42%</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Service</th><th>Version</th><th>Region</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr data-guide-id="svc-gateway">
+            <td>edge-gateway</td><td class="mono">v2.14.0</td><td>eu-west</td><td>Healthy</td>
+          </tr>
+          <tr data-guide-id="svc-worker">
+            <td>queue-worker</td><td class="mono">v2.13.4</td><td>eu-west</td><td>Degraded (high retry queue)</td>
+          </tr>
+          <tr data-guide-id="svc-search">
+            <td>search-index</td><td class="mono">v1.9.1</td><td>us-east</td><td>Healthy</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="panel-deployments" hidden>
+      <table>
+        <thead>
+          <tr><th>Release</th><th>Author</th><th>Canary</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr data-guide-id="deploy-214">
+            <td class="mono">rel-2026-12-09</td><td>Alex</td><td>25% traffic</td>
+            <td><button class="action" data-guide-id="btn-promote-canary">Promote to 100%</button></td>
+          </tr>
+          <tr data-guide-id="deploy-213">
+            <td class="mono">rel-2026-12-07</td><td>Sam</td><td>100% traffic</td>
+            <td><button class="action" data-guide-id="btn-rollback">Rollback</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="panel-settings" hidden>
+      <p>Fields marked with <code>data-guide-private</code> are stripped before DOM snapshots or screen context leave the page:</p>
+      <div class="inline-form">
+        <label>
+          Webhook Secret (redacted):
+          <input type="text" value="whsec_example_redacted_token" data-guide-private readonly />
+        </label>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Background Agent Test (<code>POST /api/leclicky/run</code>)</h2>
+      <p class="sub">Runs your configured provider (Antigravity, Claude Code, Codex, OpenAI, or local Ollama/vLLM).</p>
+      <form class="inline-form" id="agent-form">
+        <select id="agent-provider" aria-label="Background provider">
+          <option value="auto">auto</option>
+          <option value="claude-code">claude-code</option>
+          <option value="codex">codex</option>
+          <option value="antigravity">antigravity</option>
+          <option value="openai">openai</option>
+          <option value="local">local</option>
+        </select>
+        <input id="agent-prompt" type="text" value="Summarize why queue-worker might be degraded in one sentence." />
+        <button class="action" type="submit">Run Agent</button>
+      </form>
+      <pre id="agent-output">Click "Run Agent" or "Inspect Redacted DOM Snapshot" to inspect output.</pre>
+    </section>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

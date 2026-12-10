@@ -1,0 +1,2 @@
+# GitHub automatically surfaces SECURITY.md in the issue chooser for private vulnerability reports.
+blank_issues_enabled: false

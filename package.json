@@ -1,0 +1,31 @@
+{
+  "name": "leclicky",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LeClicky — personal voice, vision, model runtime & DOM/screen overlay SDK (@leclicky/core, @leclicky/web, @leclicky/server) + Electron desktop app.",
+  "scripts": {
+    "build": "pnpm --filter @leclicky/core build && pnpm --filter @leclicky/web build && pnpm --filter @leclicky/server build && pnpm --filter @leclicky/desktop build",
+    "build:sdk": "pnpm --filter @leclicky/core build && pnpm --filter @leclicky/web build && pnpm --filter @leclicky/server build",
+    "build:desktop": "pnpm --filter @leclicky/desktop build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @leclicky/web test && pnpm --filter @leclicky/server test && pnpm --filter @leclicky/desktop test",
+    "test:sdk": "pnpm --filter @leclicky/web test && pnpm --filter @leclicky/server test",
+    "test:desktop": "pnpm --filter @leclicky/desktop test",
+    "models:status": "node packages/server/bin/leclicky-models.mjs status",
+    "models:pull": "node packages/server/bin/leclicky-models.mjs pull",
+    "setup": "node scripts/setup.mjs --reconfigure",
+    "start": "node scripts/setup.mjs",
+    "start:desktop": "pnpm --filter @leclicky/desktop start",
+    "dev:desktop": "pnpm --filter @leclicky/desktop dev",
+    "start:demo": "pnpm --filter @leclicky/desktop start:demo",
+    "start:quickstart": "node examples/quickstart-web/server.mjs",
+    "validate-bundle": "pnpm --filter @leclicky/desktop validate-bundle"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild"
+    ]
+  },
+  "packageManager": "pnpm@10.14.0"
+}

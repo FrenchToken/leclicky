@@ -1,0 +1,34 @@
+{
+  "name": "@leclicky/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LeClicky Desktop \u2014 local Electron tutor & overlay app powered by @leclicky/core and @leclicky/web.",
+  "main": "dist/main.js",
+  "scripts": {
+    "postinstall": "node scripts/ensure-electron.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && node scripts/start.mjs",
+    "dev": "OPENCLICKY_DEVTOOLS=1 node scripts/build.mjs && node scripts/start.mjs --dev",
+    "start:demo": "node scripts/web-guide-server.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node scripts/build.mjs && playwright test --project=tierA",
+    "test:e2e:tierB": "node scripts/build.mjs && playwright test --project=tierB --pass-with-no-tests",
+    "validate-bundle": "node scripts/validate-bundle.mjs"
+  },
+  "dependencies": {
+    "@leclicky/core": "workspace:*",
+    "@leclicky/web": "workspace:*",
+    "zod": "4.6.7",
+    "pngjs": "7.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "26.6.11",
+    "@types/pngjs": "6.0.5",
+    "electron": "45.5.0",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

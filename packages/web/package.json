@@ -1,0 +1,106 @@
+{
+  "name": "@leclicky/web",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./adapter": {
+      "types": "./dist/adapter.d.ts",
+      "import": "./dist/adapter.js"
+    },
+    "./crop-channel": {
+      "types": "./dist/crop-channel.d.ts",
+      "import": "./dist/crop-channel.js"
+    },
+    "./async-tasks": {
+      "types": "./dist/async-tasks.d.ts",
+      "import": "./dist/async-tasks.js"
+    },
+    "./speech": {
+      "types": "./dist/speech.d.ts",
+      "import": "./dist/speech.js"
+    },
+    "./do-steps": {
+      "types": "./dist/do-steps.d.ts",
+      "import": "./dist/do-steps.js"
+    },
+    "./dom-snapshot": {
+      "types": "./dist/dom-snapshot.d.ts",
+      "import": "./dist/dom-snapshot.js"
+    },
+    "./focus-policy": {
+      "types": "./dist/focus-policy.d.ts",
+      "import": "./dist/focus-policy.js"
+    },
+    "./overlay-engine": {
+      "types": "./dist/overlay-engine.d.ts",
+      "import": "./dist/overlay-engine.js"
+    },
+    "./realtime-guide": {
+      "types": "./dist/realtime-guide.d.ts",
+      "import": "./dist/realtime-guide.js"
+    },
+    "./screen-capture": {
+      "types": "./dist/screen-capture.d.ts",
+      "import": "./dist/screen-capture.js"
+    },
+    "./user-draw": {
+      "types": "./dist/user-draw.d.ts",
+      "import": "./dist/user-draw.js"
+    },
+    "./video-turn": {
+      "types": "./dist/video-turn.d.ts",
+      "import": "./dist/video-turn.js"
+    },
+    "./video-ar": {
+      "types": "./dist/video-ar.d.ts",
+      "import": "./dist/video-ar.js"
+    },
+    "./whiteboard": {
+      "types": "./dist/whiteboard.d.ts",
+      "import": "./dist/whiteboard.js"
+    },
+    "./multimodal-router": {
+      "types": "./dist/multimodal-router.d.ts",
+      "import": "./dist/multimodal-router.js"
+    },
+    "./semantic-lasso": {
+      "types": "./dist/semantic-lasso.d.ts",
+      "import": "./dist/semantic-lasso.js"
+    },
+    "./wake-word": {
+      "types": "./dist/wake-word.d.ts",
+      "import": "./dist/wake-word.js"
+    },
+    "./voice-draw-sync": {
+      "types": "./dist/voice-draw-sync.d.ts",
+      "import": "./dist/voice-draw-sync.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@leclicky/core": "file:../core"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "5.1.2",
+    "jsdom": "26.1.0",
+    "@types/node": "26.6.11"
+  }
+}
