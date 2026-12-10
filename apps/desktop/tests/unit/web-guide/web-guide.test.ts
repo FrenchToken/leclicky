@@ -144,14 +144,14 @@ describe('web-guide realtime toolset, audio config, and prompt', () => {
     expect(formatted).toContain('id="ldl-value"');
     expect(formatted).toContain('1,68 g/L');
 
-    const instructions = buildGenericGuideInstructions(snap, 'Mode démo hackathon.');
+    const instructions = buildGenericGuideInstructions(snap, 'Mode démo interactif.');
     expect(instructions).toContain('LeClicky');
     expect(instructions).toContain('Page blanche');
     expect(instructions).toContain('focus_elements');
     expect(instructions).toContain('do_steps');
     expect(instructions).toContain('launch_agent');
     expect(instructions).toContain('web_search');
-    expect(instructions).toContain('Mode démo hackathon.');
+    expect(instructions).toContain('Mode démo interactif.');
     expect(instructions).toContain('data-guide-id="ldl-value"');
   });
 

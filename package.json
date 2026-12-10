@@ -2,7 +2,7 @@
   "name": "leclicky",
   "version": "0.1.0",
   "private": true,
-  "description": "LeClicky — personal voice, vision, model runtime & DOM/screen overlay SDK (@leclicky/core, @leclicky/web, @leclicky/server) + Electron desktop app.",
+  "description": "LeClicky: personal voice, vision, model runtime & DOM/screen overlay SDK (@leclicky/core, @leclicky/web, @leclicky/server) + Electron desktop app.",
   "scripts": {
     "build": "pnpm --filter @leclicky/core build && pnpm --filter @leclicky/web build && pnpm --filter @leclicky/server build && pnpm --filter @leclicky/desktop build",
     "build:sdk": "pnpm --filter @leclicky/core build && pnpm --filter @leclicky/web build && pnpm --filter @leclicky/server build",

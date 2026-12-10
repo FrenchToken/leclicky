@@ -133,7 +133,7 @@ export interface WebRealtimeGuideOptions {
   onMicLevel?: (level: number) => void;
   /** Live async background tasks listener (Claude Code & Web Search status for HUD). */
   onTasksChange?: (tasks: AsyncTaskRecord[]) => void;
-  /** K1 (alan-hackathon): host tools added to the session, run by onExtraTool. */
+  /** Host tools added to the session, run by onExtraTool. */
   extraTools?: ToolSpec[];
   /** K1: runs a host tool; return null when the name is not a host tool. */
   onExtraTool?: (name: string, args: Record<string, unknown>, signal?: AbortSignal) => Promise<Record<string, unknown> | null>;
