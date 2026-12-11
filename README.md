@@ -175,3 +175,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for workspace layout, mock-mode testing (
 - **Security**: [SECURITY.md](SECURITY.md)
 - **Citation**: If you use LeClicky in a paper, talk, or demo, please credit FrenchToken and cite [CITATION.cff](CITATION.cff).
 - **License**: [MIT](LICENSE)
+
+---
+
+## AI Transparency
+
+LeClicky is built in symbiosis with AI coding agents (Claude Code, Codex, and Gemini 4 Neon). I own the architecture, runtime boundaries, and integration decisions; agents accelerate implementation, test coverage, and cross-platform packaging. Every latency and test figure is measured directly from CI and local runs.
